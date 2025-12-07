@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신박한 볼링 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="ui">
+            <div id="scorePanel">
+                <h2>볼링 게임</h2>
+                <div class="score-info">
+                    <div>점수: <span id="score">0</span></div>
+                    <div>프레임: <span id="frame">1</span> / 10</div>
+                    <div>남은 공: <span id="ballsLeft">2</span></div>
+                </div>
+                <div id="powerBar">
+                    <div class="power-label">파워</div>
+                    <div class="power-bar-container">
+                        <div id="powerBarFill" class="power-bar-fill"></div>
+                    </div>
+                    <div class="power-value"><span id="powerValue">0</span>%</div>
+                </div>
+                <div id="angleControl">
+                    <div class="angle-label">각도</div>
+                    <input type="range" id="angleSlider" min="-30" max="30" value="0">
+                    <div class="angle-value"><span id="angleValue">0</span>°</div>
+                </div>
+                <button id="throwButton" class="throw-btn">공 던지기</button>
+                <button id="resetButton" class="reset-btn">리셋</button>
+            </div>
+            <div id="instructions">
+                <h3>조작법</h3>
+                <ul>
+                    <li>각도 슬라이더로 방향 조절</li>
+                    <li>공 던지기 버튼을 길게 눌러 파워 조절</li>
+                    <li>마우스로 카메라 회전 (드래그)</li>
+                    <li>휠로 줌 인/아웃</li>
+                </ul>
+            </div>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+    </div>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+            "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
+        }
+    }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
+

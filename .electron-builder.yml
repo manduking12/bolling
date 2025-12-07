@@ -1,0 +1,23 @@
+appId: com.bowlinggame.app
+productName: 신박한 볼링 게임
+directories:
+  output: dist
+files:
+  - "**/*"
+  - "!node_modules/**/*"
+  - "node_modules/electron/**/*"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+
